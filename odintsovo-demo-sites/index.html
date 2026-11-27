@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Демо-сайты для бизнеса Одинцово — Каталог для презентации</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --card: #1d212d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 36px 20px 64px;
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #171c28, #121722);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    h1 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 680px; font-size: 15px; }
+    .stats { display: flex; gap: 18px; flex-wrap: wrap; }
+    .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 12px 18px; border-radius: 14px; }
+    .stat strong { display: block; font-size: 20px; color: var(--accent); }
+    .stat span { font-size: 12px; color: var(--muted); }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .f-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .f-btn.active { background: var(--accent); color: #09101a; border-color: var(--accent); }
+    .search {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      min-width: 260px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.4); }
+    .thumb { position: relative; height: 185px; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(15,17,23,0.85); color: #fff; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .rate-tag {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(250,204,21,0.92); color: #111; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .body { padding: 20px; display: grid; gap: 10px; }
+    .body h2 { font-size: 19px; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .pitch {
+      background: rgba(56,189,248,0.08);
+      border: 1px solid rgba(56,189,248,0.22);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .pitch strong { color: var(--accent); display: block; margin-bottom: 4px; }
+    .actions {
+      padding: 0 20px 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+    }
+    .btn-primary { background: var(--accent); color: #08121f; }
+    .btn-secondary { background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border); }
+    .btn-copy { background: rgba(52,211,153,0.14); color: var(--green); border: 1px solid rgba(52,211,153,0.3); flex: 0 0 auto; }
+
+    .note {
+      margin-top: 28px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  
+    /* Root Mobile Polish */
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 48px; }
+      .hero { padding: 22px 16px; }
+      .search { width: 100%; min-width: 0; }
+      .actions .btn { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <h1>Демо-сайты для компаний Одинцово</h1>
+        <p>13 готовых персональных сайтов для организаций с Яндекс Карт, у которых нет своего сайта. Каждая страница собрана в стиле интерьера и вывесок компании, с реальным прайсом, графиком работы, отзывами и контактами.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>13</strong><span>Готовых демо-сайтов</span></div>
+        <div class="stat"><strong>0 ₽</strong><span>Можно показать бесплатно</span></div>
+        <div class="stat"><strong>2</strong><span>На clients.site пока пропущены</span></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="filters">
+        <button class="f-btn active" data-cat="all">Все (13)</button>
+        <button class="f-btn" data-cat="coffee">Кофейни (2)</button>
+        <button class="f-btn" data-cat="beauty">Салоны и барбершопы (5)</button>
+        <button class="f-btn" data-cat="auto">Авто и шиномонтаж (3)</button>
+        <button class="f-btn" data-cat="build">Стройматериалы (3)</button>
+      </div>
+      <input class="search" id="searchInput" type="search" placeholder="Поиск по названию или адресу...">
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+
+    <div class="note">
+      <strong>Пропущенные по условию (имеют автосайт <code>clients.site</code> от Яндекс Бизнеса):</strong>
+      <br>• <b>Ваг Буст</b> (автосервис, <code>vag-boost.clients.site</code>) — можно разобрать следующим этапом.
+      <br>• <b>Шиномонтаж на Новоспортивной</b> (<code>prohladnoe-leto-services.clients.site</code>) — можно предложить замену шаблонного домена.
+    </div>
+  </div>
+
+  <script>
+    const sites = [
+      {
+        slug: 'kristin-kofe', name: 'Кристин кофе', cat: 'coffee', catLabel: 'Кофейня',
+        rating: '4.4 ★', address: 'ул. Маршала Бирюзова, 13', phone: '+7 (917) 552-82-12',
+        pitch: 'В стиле тёмного лофта с зелёной фитостеной, бордовыми стаканчиками, неоном «Кофе требует наши сердца», полным меню напитков и формой предзаказа тортов Кристины.',
+        maps: 'https://yandex.ru/maps/org/kristin_kofe/148012021175/'
+      },
+      {
+        slug: 'cake-time', name: 'Cake.Time', cat: 'coffee', catLabel: 'Кофейня / Кондитерская',
+        rating: '5.0 ★', address: 'бул. Любы Новосёловой, 18', phone: '+7 (925) 501-19-92',
+        pitch: 'Яркий поп-арт стиль (фуксия, синий, неон «Время для кофе и тортика»), бенто-торты с ценами, пицца, награда «Хорошее место 2026» и предзаказ в WhatsApp.',
+        maps: 'https://yandex.ru/maps/org/cake_time/115082770190/'
+      },
+      {
+        slug: 'gromova-beauty', name: 'Gromova Beauty Studio', cat: 'beauty', catLabel: 'Салон красоты',
+        rating: '5.0 ★', address: 'мкр. Клубничное Поле, 4', phone: '+7 (993) 593-01-01',
+        pitch: 'Чёрно-белый минимализм с золотом, награда «Хорошее место 2026», прайс на маникюр/SMART-педикюр, градация мастеров и быстрая запись в Telegram.',
+        maps: 'https://yandex.ru/maps/org/gromova_beauty_studio/204848860094/'
+      },
+      {
+        slug: 'duzhenkova-lab', name: 'Дуженкова Лаб', cat: 'beauty', catLabel: 'Косметология',
+        rating: '5.0 ★', address: 'ул. Маршала Бирюзова, 17, эт. 3', phone: '+7 (916) 716-66-44',
+        pitch: 'Светлая эстетика клиники, разделы под александритовый и диодный лазер, перманентный макияж, VivaSculpt и эндосферу с реальными ценами.',
+        maps: 'https://yandex.ru/maps/org/duzhenkova_lab/142833950248/'
+      },
+      {
+        slug: 'scissors-comb', name: 'Scissors & Comb', cat: 'beauty', catLabel: 'Барбершоп',
+        rating: '5.0 ★', address: 'Молодёжная ул., 48, эт. 1', phone: '+7 (996) 996-69-95',
+        pitch: 'Строгий монохром под дизайн их зала, полный прайс по стрижкам, бороде, камуфляжу и косметике Morgans / Ollin.',
+        maps: 'https://yandex.ru/maps/org/scissors_comb/115195959038/'
+      },
+      {
+        slug: 'likhoy-zachyos', name: 'Лихой Зачёсъ', cat: 'beauty', catLabel: 'Барбершоп',
+        rating: '4.9 ★', address: 'Советская ул., 9 (Арбат, эт. 3)', phone: '+7 (903) 710-63-13',
+        pitch: 'Бетон + ярко-оранжевые акценты их кресел, отсылка к панорамным окнам, мастерам с 5+ лет опыта и запись в @Barber_XXVI.',
+        maps: 'https://yandex.ru/maps/org/likhoy_zachyos/164773442540/'
+      },
+      {
+        slug: 'stal-barbershop', name: 'СТАЛЬ', cat: 'beauty', catLabel: 'Барбершоп',
+        rating: '4.9 ★', address: 'ул. Маковского, 26', phone: '+7 (925) 028-71-04',
+        pitch: 'Лофт в чёрном кирпиче и дереве: превращает одинокую ссылку Dikidi в полноценный сайт с прайсом, блоком «Отец и Сын» и кнопкой записи.',
+        maps: 'https://yandex.ru/maps/org/stal/153636413637/'
+      },
+      {
+        slug: 'vlg-garazh', name: 'ВЛГ Гараж', cat: 'auto', catLabel: 'Автосервис',
+        rating: '5.0 ★', address: 'Новоспортивная ул., 9А', phone: '+7 (901) 721-61-69',
+        pitch: 'Индустриальный дизайн (синие подъёмники + жёлтая вывеска), «Хорошее место 2026», прайс на диагностику/ремонт/антикор и заявка в WhatsApp.',
+        maps: 'https://yandex.ru/maps/org/vlg_garazh/137079956360/'
+      },
+      {
+        slug: 'shayba', name: 'Шайба 24/7', cat: 'auto', catLabel: 'Шиномонтаж 24/7',
+        rating: '4.9 ★', address: 'Можайское ш., 9А', phone: '+7 (962) 361-75-75',
+        pitch: 'Ночной контраст с красной вывеской, интерактивный калькулятор переобувки R13–R22, ремонт порезов с гарантией и заправка кондиционеров.',
+        maps: 'https://yandex.ru/maps/org/shayba/56289930102/'
+      },
+      {
+        slug: 'shinomontazh-zvezda', name: 'Шиномонтаж (ГСК «Звезда»)', cat: 'auto', catLabel: 'Шиномонтаж',
+        rating: '5.0 ★', address: 'ГСК «Звезда»', phone: '+7 (926) 790-16-70',
+        pitch: 'Сине-красный стиль бокса, упор на рейтинг 5.0 (256 оценок), чистку ступиц, динамометрический ключ и быструю живую очередь ~10 мин.',
+        maps: 'https://yandex.ru/maps/org/shinomontazh/3420312254/'
+      },
+      {
+        slug: 'stokvud', name: 'Стоквуд', cat: 'build', catLabel: 'Стройматериалы',
+        rating: '4.7 ★', address: 'Внуковская ул., 13, стр. 5', phone: '+7 (495) 414-25-05',
+        pitch: 'Оранжево-синий бренд «Строим с вами!», каталог пиломатериалов, ЖБИ колец, газобетона и металла с добавлением позиций в смету WhatsApp.',
+        maps: 'https://yandex.ru/maps/org/stokvud/71128034758/'
+      },
+      {
+        slug: 'odintsovo-stroy', name: 'Одинцово строй', cat: 'build', catLabel: 'Стройматериалы',
+        rating: '4.4 ★', address: 'Коммунальный пр., 4, стр. 3', phone: '+7 (926) 394-50-56',
+        pitch: 'Сине-жёлто-красный стиль павильона у МЦД Одинцово, отделы смесей, электрики, инструмента и ремонта бензотехники с бесплатной парковкой.',
+        maps: 'https://yandex.ru/maps/org/odintsovo_stroy/222301108003/'
+      },
+      {
+        slug: 'krepyozh', name: 'Крепёж (Павильон №48)', cat: 'build', catLabel: 'Стройматериалы',
+        rating: '4.7 ★', address: 'Можайское ш., 14В', phone: '+7 (965) 138-51-55',
+        pitch: 'Фиолетово-синий и оранжевый стиль лотков с крепежом, акцент на «есть буквально всё», редкий товар под заказ и скидки постоянным клиентам.',
+        maps: 'https://yandex.ru/maps/org/krepyozh/146505600670/'
+      }
+    ];
+
+    let activeCat = 'all';
+    const grid = document.getElementById('cardsGrid');
+    const search = document.getElementById('searchInput');
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const filtered = sites.filter(s =>
+        (activeCat === 'all' || s.cat === activeCat) &&
+        (!q || s.name.toLowerCase().includes(q) || s.address.toLowerCase().includes(q) || s.catLabel.toLowerCase().includes(q))
+      );
+      grid.innerHTML = filtered.map(s => `
+        <article class="card">
+          <div>
+            <div class="thumb">
+              <img src="./${s.slug}/hero.jpg" alt="${s.name}">
+              <span class="cat-tag">${s.catLabel}</span>
+              <span class="rate-tag">${s.rating}</span>
+            </div>
+            <div class="body">
+              <div>
+                <h2>${s.name}</h2>
+                <div class="meta">${s.address} • ${s.phone}</div>
+              </div>
+              <div class="pitch">
+                <strong>Что внутри демо-сайта:</strong>
+                ${s.pitch}
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./${s.slug}/index.html" target="_blank">Открыть сайт</a>
+            <a class="btn btn-secondary" href="${s.maps}" target="_blank">Карта</a>
+            <button class="btn btn-copy" onclick="copyPitch('${s.name}', this)">Текст КП</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function copyPitch(name, btn) {
+      const text = `Здравствуйте! Нашёл «${name}» на Яндекс Картах — заметил, что у вас пока нет собственного сайта, и собрал на основе вашей карточки и фотографий бесплатный демо-концепт сайта. Могу скинуть посмотреть: если понравится, доработаем под ваши задачи, цены и контакты!`;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Скопировано!';
+        setTimeout(() => btn.textContent = old, 1600);
+      });
+    }
+
+    document.querySelectorAll('.f-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.f-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeCat = b.dataset.cat;
+        render();
+      });
+    });
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СТАЛЬ — Мужской и детский барбершоп в Одинцово</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #131315;
+      --surface: #1b1c20;
+      --card: #222429;
+      --text: #f3f4f6;
+      --muted: #9fa6b2;
+      --wood: #c89563;
+      --steel: #8c95a4;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    h1, h2, h3, .brand-name { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: #0b0b0c; color: #d5d7dd; font-size: 13px; padding: 8px 16px;
+      display: flex; justify-content: center; align-items: center; gap: 12px; border-bottom: 1px solid var(--border);
+    }
+    .demo-bar strong { color: var(--wood); }
+    .demo-bar button { background: none; border: 1px solid #444; color: #fff; padding: 2px 8px; cursor: pointer; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(19,19,21,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .logo-box {
+      background: #fff; color: #111; padding: 6px 12px; font-family: 'Oswald', sans-serif;
+      font-weight: 700; font-size: 18px; letter-spacing: 0.1em;
+    }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px; font-family: 'Oswald', sans-serif;
+      font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-wood { background: var(--wood); color: #131315; font-weight: 700; }
+    .btn-wood:hover { background: #d9a776; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid var(--border); }
+
+    .hero { padding: 52px 0 68px; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 38px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      background: rgba(200,149,99,0.14); border: 1px solid rgba(200,149,99,0.4); color: var(--wood);
+      font-size: 12px; font-weight: 600; border-radius: 999px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(36px, 4.5vw, 54px); line-height: 1.06; margin-bottom: 16px; }
+    h1 span { color: var(--wood); }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .meta-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      border-top: 1px solid var(--border); padding-top: 20px;
+    }
+    .meta-row strong { display: block; font-size: 15px; }
+    .meta-row span { font-size: 12px; color: var(--muted); }
+
+    .hero-img { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); position: relative; }
+    .hero-img img { width: 100%; height: 430px; object-fit: cover; display: block; }
+    .sign-plate {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(19,19,21,0.88); border: 1px solid rgba(200,149,99,0.4);
+      padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px;
+    }
+
+    section { padding: 62px 0; }
+    .sec-head { margin-bottom: 30px; }
+    .sec-head h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+    .p-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .p-top h3 { font-size: 20px; }
+    .p-price { font-family: 'Oswald', sans-serif; font-size: 22px; color: var(--wood); font-weight: 700; white-space: nowrap; }
+    .p-card p { font-size: 13px; color: var(--muted); }
+
+    .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
+    .b-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .b-box h3 { font-size: 20px; color: var(--wood); margin-bottom: 8px; }
+    .b-box p { font-size: 14px; color: var(--muted); }
+
+    .cta {
+      background: linear-gradient(135deg, var(--surface), #231e19);
+      border: 1px solid rgba(200,149,99,0.35); border-radius: 22px; padding: 40px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: center;
+    }
+    footer { text-align: center; padding: 26px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cta { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .meta-row { grid-template-columns: 1fr; }
+      .hero-img img { height: 300px; }
+    }
+  
+    /* Mobile Polish */
+    @media (max-width: 640px) {
+      .demo-bar { flex-wrap: wrap; text-align: center; font-size: 12px; padding: 8px 12px; gap: 6px; }
+      .nav { height: auto; min-height: 64px; padding: 10px 0; gap: 10px; flex-wrap: wrap; }
+      .nav .btn { padding: 9px 13px !important; font-size: 12px !important; white-space: nowrap; }
+      .hero { padding: 28px 0 42px; }
+      section { padding: 42px 0; }
+      .hero-neon-tag, .floating-sticker, .img-caption, .hero-card-foot,
+      .hero-bar, .orange-ribbon, .sign-plate, .box-tag, .img-foot, .cap {
+        flex-wrap: wrap; gap: 6px 12px; font-size: 12px; padding: 10px 12px;
+      }
+      .contact-card, .contact-wrap, .contact-panel, .contact-grid,
+      .contact-strip, .cta-panel, .cta, .visit-card, .vibe-band, .calc-box {
+        padding: 22px 16px !important; gap: 20px;
+      }
+      .form-card, .order-box, .book-box, .map-box { padding: 18px 14px !important; }
+      input, select, textarea { font-size: 16px !important; max-width: 100%; }
+      footer { padding-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar">
+    <span><strong>Демо-концепт сайта</strong> для барбершопа «Сталь» • Вместо одинокой ссылки на Dikidi</span>
+    <button onclick="document.getElementById('demoBar').style.display='none'">×</button>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-box">СТАЛЬ</span><span class="brand-name" style="font-size:14px; color:var(--muted);">Барбершоп • Одинцово</span></a>
+      <ul class="nav-links">
+        <li><a href="#price">Прайс-лист</a></li>
+        <li><a href="#kids">Отец и Сын</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <a href="https://dikidi.ru/2178271" target="_blank" class="btn btn-wood">Онлайн-запись</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">★ 4.9 на Яндекс Картах • 33 оценки • 32 отзыва</span>
+          <h1>Честный барбершоп <span>для мужчин и детей</span> на Маковского, 26</h1>
+          <p>Сдержанный кирпичный лофт, внимательные мастера (гости отдельно хвалят барбера Никиту за работу с опасной бритвой), дружелюбная атмосфера на «10 из 10» и честные цены.</p>
+          <div class="hero-actions">
+            <a href="https://dikidi.ru/2178271" target="_blank" class="btn btn-wood">Записаться онлайн (Dikidi)</a>
+            <a href="tel:+79250287104" class="btn btn-ghost">+7 (925) 028-71-04</a>
+          </div>
+          <div class="meta-row">
+            <div><strong>Пн–Вс: 10:00–22:00</strong><span>Без выходных до 22:00</span></div>
+            <div><strong>от 900 ₽</strong><span>Детские и мужские стрижки</span></div>
+            <div><strong>Опасное бритьё</strong><span>Шаветка, распаривание, уход</span></div>
+          </div>
+        </div>
+
+        <div class="hero-img">
+          <img src="hero.jpg" alt="Интерьер барбершопа Сталь в Одинцово — чёрный кирпич и тёплое дерево">
+          <div class="sign-plate">
+            <span>ул. Маковского, 26 • 1 этаж</span>
+            <strong style="color:var(--wood);">Удобно после работы до 22:00</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Услуги и актуальный прайс</h2>
+          <p>Прямая стоимость без скрытых доплат (обновлено 1 ноября).</p>
+        </div>
+        <div class="price-grid">
+          <div class="p-card"><div class="p-top"><h3>Мужская стрижка</h3><span class="p-price">1 100 ₽</span></div><p>Подбор формы под пожелания и укладка.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Детская стрижка</h3><span class="p-price">900 ₽</span></div><p>Терпеливый подход к детям, в том числе с выбритыми узорами.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Стрижка под 1 насадку</h3><span class="p-price">600 ₽</span></div><p>Аккуратно и ровно за 20 минут.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Моделирование бороды</h3><span class="p-price">800 ₽</span></div><p>Чёткий контур и аккуратная длина.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Опасное бритьё</h3><span class="p-price">1 000 ₽</span></div><p>Шаветка, распаривание и уход без раздражения.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Комплекс «Полный образ»</h3><span class="p-price">1 700 ₽</span></div><p>Мужская стрижка + моделирование бороды.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Комплекс «Отец и Сын»</h3><span class="p-price">1 800 ₽</span></div><p>Совместная стрижка для папы и ребёнка.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Экспресс-уход за лицом</h3><span class="p-price">600 ₽</span></div><p>Скраб + маска + увлажнение кожи.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Воск и патчи</h3><span class="p-price">200–400 ₽</span></div><p>Депиляция воском (нос + уши + межбровье) — 400 ₽ • Гиалуроновые патчи — 200 ₽.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kids" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Почему выбирают «Сталь»</h2>
+          <p>По 32 отзывам клиентов на Яндекс Картах.</p>
+        </div>
+        <div class="benefits">
+          <div class="b-box"><h3>Мастерство без порезов</h3><p>Клиенты отдельно благодарят барбера Никиту за внимание к деталям и уверенную работу опасной бритвой.</p></div>
+          <div class="b-box"><h3>Отличный подход к детям</h3><p>Мастера умеют отвлечь и увлечь ребёнка, делая аккуратные детские стрижки и выбритые узоры без слёз.</p></div>
+          <div class="b-box"><h3>Атмосфера на 10 из 10</h3><p>Человеческое отношение без лишнего пафоса, понятные цены и работа ежедневно до 22:00.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container cta">
+        <div>
+          <h2 style="font-size:36px; margin-bottom:10px;">Запись в барбершоп «Сталь»</h2>
+          <p style="color:var(--muted); margin-bottom:20px;">ул. Маковского, 26, Одинцово. Ежедневно с 10:00 до 22:00. Записывайтесь через удобный сервис Dikidi или по телефону.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="https://dikidi.ru/2178271" target="_blank" class="btn btn-wood">Записаться в Dikidi</a>
+            <a href="tel:+79250287104" class="btn btn-ghost">+7 (925) 028-71-04</a>
+          </div>
+        </div>
+        <div style="background:var(--bg); padding:24px; border-radius:14px; border:1px solid var(--border);">
+          <h3 style="font-size:22px; margin-bottom:8px;">Как нас найти</h3>
+          <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">1 этаж современного кирпичного дома, белая светящаяся вывеска «СТАЛЬ БАРБЕРШОП» на чёрном коробе.</p>
+          <a href="https://yandex.ru/maps/org/stal/153636413637/" target="_blank" class="btn btn-ghost" style="width:100%;">Открыть на Яндекс Картах</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>СТАЛЬ Барбершоп • г. Одинцово, ул. Маковского, 26</footer>
+  <script src="demo-guard.js"></script>
+</body>
+</html>

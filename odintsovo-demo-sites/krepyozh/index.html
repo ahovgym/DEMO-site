@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КРЕПЁЖ (Павильон №48) — Инструмент, электрика и сантехника в Одинцово</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f6fb;
+      --purple: #5b3cc4;
+      --blue: #1d64d8;
+      --orange: #f97316;
+      --dark: #1b1829;
+      --white: #ffffff;
+      --muted: #5d5b6e;
+      --border: #e1dff0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.55; }
+    h1, h2, h3, .logo { font-family: 'Montserrat', sans-serif; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: var(--dark); color: #ddd; font-size: 13px; padding: 8px 16px;
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+    }
+    .demo-bar strong { color: #fb923c; }
+    .demo-bar button { background: none; border: 1px solid #555; color: #fff; padding: 2px 8px; cursor: pointer; }
+
+    header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 3px solid var(--purple); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+    .logo { text-decoration: none; color: var(--purple); font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .pav-tag { background: var(--orange); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--dark); font-size: 14px; font-weight: 600; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+
+    .hero { padding: 48px 0 64px; background: linear-gradient(135deg, #fff, #efeefe); }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 38px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; background: #ede9fe; color: var(--purple);
+      border: 1px solid #d5cefc; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(32px, 4.1vw, 48px); line-height: 1.1; margin-bottom: 16px; }
+    h1 span { color: var(--purple); }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #fff; padding: 16px; border-radius: 14px; border: 1px solid var(--border); }
+    .facts strong { display: block; font-size: 14px; color: var(--purple); }
+    .facts span { font-size: 12px; color: var(--muted); }
+
+    .hero-img { border-radius: 20px; overflow: hidden; border: 3px solid var(--purple); position: relative; }
+    .hero-img img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .cap {
+      position: absolute; bottom: 14px; left: 14px; right: 14px;
+      background: rgba(27,24,41,0.92); color: #fff; padding: 14px 16px; border-radius: 10px;
+      display: flex; justify-content: space-between; font-size: 13px; border-left: 4px solid var(--orange);
+    }
+
+    section { padding: 60px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+    .box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; border-top: 4px solid var(--blue); }
+    .box h3 { font-size: 18px; margin-bottom: 6px; }
+    .box p { font-size: 14px; color: var(--muted); }
+
+    .cta {
+      background: linear-gradient(135deg, var(--purple), var(--blue)); color: #fff; border-radius: 22px; padding: 38px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+    }
+    footer { text-align: center; padding: 24px; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cta { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .facts { grid-template-columns: 1fr; }
+      .hero-img img { height: 290px; }
+    }
+  
+    /* Mobile Polish */
+    @media (max-width: 640px) {
+      .demo-bar { flex-wrap: wrap; text-align: center; font-size: 12px; padding: 8px 12px; gap: 6px; }
+      .nav { height: auto; min-height: 64px; padding: 10px 0; gap: 10px; flex-wrap: wrap; }
+      .nav .btn { padding: 9px 13px !important; font-size: 12px !important; white-space: nowrap; }
+      .hero { padding: 28px 0 42px; }
+      section { padding: 42px 0; }
+      .hero-neon-tag, .floating-sticker, .img-caption, .hero-card-foot,
+      .hero-bar, .orange-ribbon, .sign-plate, .box-tag, .img-foot, .cap {
+        flex-wrap: wrap; gap: 6px 12px; font-size: 12px; padding: 10px 12px;
+      }
+      .contact-card, .contact-wrap, .contact-panel, .contact-grid,
+      .contact-strip, .cta-panel, .cta, .visit-card, .vibe-band, .calc-box {
+        padding: 22px 16px !important; gap: 20px;
+      }
+      .form-card, .order-box, .book-box, .map-box { padding: 18px 14px !important; }
+      input, select, textarea { font-size: 16px !important; max-width: 100%; }
+      footer { padding-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar">
+    <span><strong>Демо-концепт сайта</strong> для магазина «Крепёж» (Павильон №48) • Можайское ш., 14В</span>
+    <button onclick="document.getElementById('demoBar').style.display='none'">×</button>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">КРЕПЁЖ <span class="pav-tag">Павильон №48</span></a>
+      <ul class="nav-links">
+        <li><a href="#assortment">Ассортимент</a></li>
+        <li><a href="#service">Преимущества</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <a href="tel:+79651385155" class="btn btn-purple" style="padding:10px 18px;">+7 (965) 138-51-55</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">★ 4.7 на Яндекс Картах • 55 оценок • Есть буквально всё</span>
+          <h1>Крепёж, инструмент, электрика и <span>подбор редких позиций</span></h1>
+          <p>Павильон №48 на Можайском шоссе, 14В в Одинцово. Тысячи размеров саморезов, болтов и анкеров в удобных лотках, ручной и малярный инструмент, сантехника, плёнка и товары для сада.</p>
+          <div class="hero-actions">
+            <a href="tel:+79651385155" class="btn btn-orange">Позвонить +7 (965) 138-51-55</a>
+            <a href="https://vk.ru/id660237474" target="_blank" class="btn btn-purple">Написать ВКонтакте</a>
+          </div>
+          <div class="facts">
+            <div><strong>Пн–Вс: 08:30–19:00</strong><span>Без выходных</span></div>
+            <div><strong>Редкое — под заказ</strong><span>Быстро привезём нужное</span></div>
+            <div><strong>Скидки постоянным</strong><span>И тёплый приём с кофе</span></div>
+          </div>
+        </div>
+
+        <div class="hero-img">
+          <img src="hero.jpg" alt="Ассортимент крепежа и инструмента в павильоне №48">
+          <div class="cap">
+            <span>Можайское ш., 14В • Павильон №48</span>
+            <strong style="color:#fb923c;">Наличные и банковский перевод</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assortment">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Что всегда в наличии</h2>
+          <p>Клиенты в отзывах пишут: «есть буквально всё». А если нужен нестандартный размер — привезём под заказ.</p>
+        </div>
+        <div class="grid-3">
+          <div class="box"><h3>Крепёж по размерам</h3><p>Саморезы, болты, анкеры, перфорированные уголки — разложены по подписанным синим и оранжевым лоткам.</p></div>
+          <div class="box"><h3>Инструмент и расходники</h3><p>Малярный и ручной инструмент, строительные уровни, свёрла, отрезные диски.</p></div>
+          <div class="box"><h3>Электрика, сантехника и сад</h3><p>Комплектующие для электрики и сантехники, укрывная плёнка, геотекстиль, лопаты и садовый инвентарь.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="service" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Сервис, за который возвращаются</h2>
+          <p>Небольшой семейный формат магазина, где знают каждого постоянного покупателя.</p>
+        </div>
+        <div class="grid-3">
+          <div class="box"><h3>Быстрая доставка редких позиций</h3><p>Не нашли редкий крепёж? Быстро закажем и привезём под вашу задачу.</p></div>
+          <div class="box"><h3>Скидки постоянным клиентам</h3><p>Приемлемые цены и персональные условия для мастеров и прорабов.</p></div>
+          <div class="box"><h3>Душевная атмосфера</h3><p>Вежливые продавцы всегда помогут подобрать размер и угостят кофе и конфетами.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container cta">
+        <div>
+          <h2 style="font-size:34px; margin-bottom:10px;">Уточнить наличие или заказать редкий крепёж</h2>
+          <p style="color:#e6e8fb; margin-bottom:18px;">Можайское ш., 14В, Павильон №48, Одинцово. Ежедневно с 08:30 до 19:00. Самовывоз, оплата наличными и переводом.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+79651385155" class="btn btn-orange">+7 (965) 138-51-55</a>
+            <a href="https://vk.ru/id660237474" target="_blank" class="btn" style="background:#fff; color:var(--purple);">ВКонтакте</a>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12); padding:24px; border-radius:14px;">
+          <h3 style="font-size:20px; margin-bottom:8px;">Как найти павильон №48</h3>
+          <p style="font-size:14px; color:#eef0ff; margin-bottom:14px;">Крупная фиолетово-синяя вывеска «КРЕПЁЖ / МАЛЯРНЫЙ и РУЧНОЙ ИНСТРУМЕНТ».</p>
+          <a href="https://yandex.ru/maps/org/krepyozh/146505600670/" target="_blank" class="btn btn-orange" style="width:100%;">Открыть на Яндекс Картах</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Крепёж (Павильон №48) • г. Одинцово, Можайское ш., 14В</footer>
+  <script src="demo-guard.js"></script>
+</body>
+</html>

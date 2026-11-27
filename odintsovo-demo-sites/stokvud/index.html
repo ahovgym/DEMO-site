@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СТОКВУД — Стройматериалы, пиломатериалы и ЖБИ в Одинцово</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --orange: #f26419;
+      --orange-dark: #d9520d;
+      --blue: #14509e;
+      --dark: #162032;
+      --white: #ffffff;
+      --muted: #5a6578;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.55; }
+    h1, h2, h3, .brand-txt { font-family: 'Montserrat', sans-serif; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: var(--dark); color: #dbe2ef; font-size: 13px; padding: 8px 16px;
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+    }
+    .demo-bar strong { color: #ff9f68; }
+    .demo-bar button { background: none; border: 1px solid #495770; color: #fff; padding: 2px 8px; cursor: pointer; }
+
+    header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 3px solid var(--orange); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--dark); }
+    .saw-logo {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--blue); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; border: 3px solid var(--orange);
+    }
+    .brand-txt span { display: block; font-size: 18px; font-weight: 800; line-height: 1.1; color: var(--blue); }
+    .brand-txt small { font-size: 11px; color: var(--orange); font-weight: 700; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--dark); font-size: 14px; font-weight: 600; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 10px 24px rgba(242,100,25,0.3); }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-blue { background: var(--blue); color: #fff; }
+
+    .hero { padding: 48px 0 64px; background: linear-gradient(135deg, #fff, #fff5ef); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; background: #fff0e5; color: var(--orange-dark);
+      border: 1px solid #ffd1b8; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; margin-bottom: 16px; }
+    h1 span { color: var(--orange); }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #fff; padding: 16px; border-radius: 14px; border: 1px solid var(--border); }
+    .meta strong { display: block; font-size: 14px; color: var(--blue); }
+    .meta span { font-size: 12px; color: var(--muted); }
+
+    .hero-img { border-radius: 22px; overflow: hidden; border: 3px solid var(--orange); position: relative; box-shadow: 0 20px 44px rgba(20,80,158,0.14); }
+    .hero-img img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .img-foot {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(22,32,50,0.92); color: #fff; padding: 14px 18px; border-radius: 12px;
+      display: flex; justify-content: space-between; font-size: 13px;
+    }
+
+    section { padding: 60px 0; }
+    .sec-head { margin-bottom: 26px; }
+    .sec-head h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: #fff;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .cat-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+    .cat-grid.active { display: grid; }
+    .prod {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .prod h3 { font-size: 16px; }
+    .prod p { font-size: 13px; color: var(--muted); }
+    .prod-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
+    .prod-price { font-weight: 800; font-size: 19px; color: var(--orange); }
+    .add-btn { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .cta {
+      background: var(--blue); color: #fff; border-radius: 24px; padding: 38px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+    }
+    .order-box { background: #fff; color: var(--dark); border-radius: 18px; padding: 24px; }
+    .field { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-family: inherit; }
+
+    footer { text-align: center; padding: 24px; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cta { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .meta { grid-template-columns: 1fr; }
+      .hero-img img { height: 290px; }
+    }
+  
+    /* Mobile Polish */
+    @media (max-width: 640px) {
+      .demo-bar { flex-wrap: wrap; text-align: center; font-size: 12px; padding: 8px 12px; gap: 6px; }
+      .nav { height: auto; min-height: 64px; padding: 10px 0; gap: 10px; flex-wrap: wrap; }
+      .nav .btn { padding: 9px 13px !important; font-size: 12px !important; white-space: nowrap; }
+      .hero { padding: 28px 0 42px; }
+      section { padding: 42px 0; }
+      .hero-neon-tag, .floating-sticker, .img-caption, .hero-card-foot,
+      .hero-bar, .orange-ribbon, .sign-plate, .box-tag, .img-foot, .cap {
+        flex-wrap: wrap; gap: 6px 12px; font-size: 12px; padding: 10px 12px;
+      }
+      .contact-card, .contact-wrap, .contact-panel, .contact-grid,
+      .contact-strip, .cta-panel, .cta, .visit-card, .vibe-band, .calc-box {
+        padding: 22px 16px !important; gap: 20px;
+      }
+      .form-card, .order-box, .book-box, .map-box { padding: 18px 14px !important; }
+      input, select, textarea { font-size: 16px !important; max-width: 100%; }
+      footer { padding-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar">
+    <span><strong>Демо-концепт сайта</strong> для базы стройматериалов «Стоквуд» • В фирменных оранжево-синих цветах</span>
+    <button onclick="document.getElementById('demoBar').style.display='none'">×</button>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="saw-logo">SW</div>
+        <div class="brand-txt"><span>СТОКВУД</span><small>Строим с вами! • Одинцово</small></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#catalog">Каталог и цены</a></li>
+        <li><a href="#delivery">Доставка и база</a></li>
+        <li><a href="#contacts">Заявка</a></li>
+      </ul>
+      <a href="tel:+74954142505" class="btn btn-orange" style="padding:10px 18px;">+7 (495) 414-25-05</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">★ 4.7 на Яндекс Картах • 152 оценки • Внуковская, 13, стр. 5</span>
+          <h1>Пиломатериалы, ЖБИ и стройматериалы <span>с доставкой день в день</span></h1>
+          <p>Крупная строительная база и светлый шоурум в Одинцово. Опытные менеджеры помогут с точным расчётом и погрузкой. В наличии сухие и обрезные пиломатериалы, газобетон, ЖБИ кольца, металл и изоляция.</p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-orange">Открыть каталог цен</a>
+            <a href="https://wa.me/79015218828" target="_blank" class="btn btn-blue">Написать в WhatsApp</a>
+          </div>
+          <div class="meta">
+            <div><strong>Пн–Вс: 08:00–19:00</strong><span>Без выходных</span></div>
+            <div><strong>Доставка от 1 000 ₽</strong><span>Самовывоз и погрузка</span></div>
+            <div><strong>Карта / СБП / Счёт</strong><span>Для частных лиц и прорабов</span></div>
+          </div>
+        </div>
+
+        <div class="hero-img">
+          <img src="hero.jpg" alt="Шоурум базы стройматериалов Стоквуд с оранжевыми стенами">
+          <div class="img-foot">
+            <span>Внуковская ул., 13, стр. 5</span>
+            <strong style="color:#ff9f68;">Парковка, пандус, сушка леса</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Витрина стройматериалов</h2>
+          <p>Нажмите «В заявку» на нужных позициях — менеджер оперативно подтвердит наличие и рассчитает доставку.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-c="wood">Пиломатериалы</button>
+          <button class="tab-btn" data-c="jbi">ЖБИ и газобетон</button>
+          <button class="tab-btn" data-c="mix">Изоляция, смеси, металл</button>
+        </div>
+
+        <div class="cat-grid active" id="c-wood">
+          <div class="prod"><h3>Доска обрезная 50×150×6000</h3><p>Хвоя ГОСТ</p><div class="prod-foot"><span class="prod-price">795 ₽</span><button class="add-btn" onclick="pick('Доска обрезная 50×150×6000 (795 ₽)')">В заявку</button></div></div>
+          <div class="prod"><h3>Доска обрезная 25×100×6000</h3><p>1 сорт • 2 сорт — 148 ₽</p><div class="prod-foot"><span class="prod-price">265 ₽</span><button class="add-btn" onclick="pick('Доска обрезная 25×100×6000 (265 ₽)')">В заявку</button></div></div>
+          <div class="prod"><h3>Доска строганная 45×140×6000</h3><p>Сухая строганная</p><div class="prod-foot"><span class="prod-price">1 231 ₽</span><button class="add-btn" onclick="pick('Доска строганная 45×140×6000 (1 231 ₽)')">В заявку</button></div></div>
+          <div class="prod"><h3>Доска строганная 20×140×6000</h3><p>Ровная геометрия</p><div class="prod-foot"><span class="prod-price">598 ₽</span><button class="add-btn" onclick="pick('Доска строганная 20×140×6000 (598 ₽)')">В заявку</button></div></div>
+        </div>
+
+        <div class="cat-grid" id="c-jbi">
+          <div class="prod"><h3>Кольцо стеновое КСЗ 10-9</h3><p>ЖБИ для колодцев и септиков</p><div class="prod-foot"><span class="prod-price">2 950 ₽</span><button class="add-btn" onclick="pick('Кольцо стеновое КСЗ 10-9 (2 950 ₽)')">В заявку</button></div></div>
+          <div class="prod"><h3>Кольцо стеновое КСЗ 15-9</h3><p>Увеличенный диаметр</p><div class="prod-foot"><span class="prod-price">5 361 ₽</span><button class="add-btn" onclick="pick('Кольцо стеновое КСЗ 15-9 (5 361 ₽)')">В заявку</button></div></div>
+          <div class="prod"><h3>Блок газобетон D500 КСИ</h3><p>Стеновой блок</p><div class="prod-foot"><span class="prod-price">95 ₽</span><button class="add-btn" onclick="pick('Блок газобетон D500 КСИ (95 ₽)')">В заявку</button></div></div>
+        </div>
+
+        <div class="cat-grid" id="c-mix">
+          <div class="prod"><h3>Стеклоизол ТехноНИКОЛЬ</h3><p>Надёжная гидроизоляция</p><div class="prod-foot"><span class="prod-price">756–850 ₽</span><button class="add-btn" onclick="pick('Стеклоизол ТехноНИКОЛЬ')">В заявку</button></div></div>
+          <div class="prod"><h3>Клей Litoflex K80 (25 кг)</h3><p>Усиленный плиточный клей</p><div class="prod-foot"><span class="prod-price">810 ₽</span><button class="add-btn" onclick="pick('Клей Litoflex K80 25 кг (810 ₽)')">В заявку</button></div></div>
+          <div class="prod"><h3>Швеллер 12П</h3><p>Металлопрокат со склада</p><div class="prod-foot"><span class="prod-price">913 ₽</span><button class="add-btn" onclick="pick('Швеллер 12П (913 ₽)')">В заявку</button></div></div>
+          <div class="prod"><h3>Сетка 50×50×2 (2×15 м)</h3><p>Кладочная / оградительная</p><div class="prod-foot"><span class="prod-price">3 300 ₽</span><button class="add-btn" onclick="pick('Сетка 50×50×2 (3 300 ₽)')">В заявку</button></div></div>
+          <div class="prod"><h3>Свая винтовая 76×2500</h3><p>Для лёгких фундаментов</p><div class="prod-foot"><span class="prod-price">1 315,5 ₽</span><button class="add-btn" onclick="pick('Свая винтовая 76×2500')">В заявку</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container cta" id="delivery">
+        <div>
+          <h2 style="font-size:34px; margin-bottom:10px;">Расчёт сметы и погрузка в «Стоквуд»</h2>
+          <p style="color:#dbe5f5; margin-bottom:18px;">Внуковская ул., 13, стр. 5, Одинцово. Ежедневно 08:00–19:00. Доставка от 1 000 ₽ или самовывоз со склада.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="tel:+74954142505" class="btn btn-orange">+7 (495) 414-25-05</a>
+            <a href="https://t.me/stockwood_chat" target="_blank" class="btn" style="background:#fff; color:var(--blue);">Telegram-чат</a>
+            <a href="https://vk.ru/club229262494" target="_blank" class="btn" style="background:rgba(255,255,255,0.14); color:#fff;">ВКонтакте</a>
+          </div>
+        </div>
+        <div class="order-box">
+          <h3 style="margin-bottom:12px;">Запрос на наличие и доставку</h3>
+          <form onsubmit="sendStok(event)">
+            <textarea class="field" id="sItems" rows="3" placeholder="Какие материалы и сколько нужно?" required></textarea>
+            <input class="field" id="sPhone" type="tel" placeholder="Ваш телефон" required>
+            <button type="submit" class="btn btn-orange" style="width:100%;">Отправить в WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Стоквуд — Строим с вами! • г. Одинцово, Внуковская ул., 13, стр. 5</footer>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.cat-grid').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('c-' + btn.dataset.c).classList.add('active');
+      });
+    });
+    function pick(item) {
+      const box = document.getElementById('sItems');
+      box.value = box.value ? box.value + ', ' + item : item;
+      document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+    }
+    function sendStok(e) {
+      e.preventDefault();
+      const it = document.getElementById('sItems').value;
+      const ph = document.getElementById('sPhone').value;
+      window.open('https://wa.me/79015218828?text=' + encodeURIComponent(`Здравствуйте! Заявка в Стоквуд: ${it}. Телефон: ${ph}`), '_blank');
+    }
+  </script>
+  <script src="demo-guard.js"></script>
+</body>
+</html>

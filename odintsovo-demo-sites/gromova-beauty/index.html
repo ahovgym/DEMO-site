@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gromova Beauty Studio — Салон красоты и ногтевая студия в Одинцово</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --ink: #121212;
+      --muted: #66635e;
+      --gold: #c29b57;
+      --gold-soft: rgba(194, 155, 87, 0.16);
+      --border: #e7e1d6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    .demo-bar {
+      background: #121212;
+      color: #eee;
+      font-size: 13px;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .demo-bar strong { color: var(--gold); }
+    .demo-bar button { background: none; border: 1px solid #555; color: #fff; padding: 2px 8px; border-radius: 4px; cursor: pointer; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+    .logo {
+      text-decoration: none;
+      color: var(--ink);
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .logo span { display: block; font-size: 10px; letter-spacing: 0.25em; color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      transition: all 0.25s;
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: #fff; }
+
+    /* Hero */
+    .hero { padding: 54px 0 70px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .award {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      color: #826125;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(38px, 4.8vw, 58px);
+      line-height: 1.05;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 28px; max-width: 500px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .fact strong { display: block; font-size: 15px; }
+    .fact span { font-size: 12px; color: var(--muted); }
+
+    .hero-img-frame {
+      position: relative;
+      padding: 14px;
+      border: 1px solid var(--gold);
+      background: #fff;
+    }
+    .hero-img-frame img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+    .img-caption {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      right: 28px;
+      background: rgba(18, 18, 18, 0.88);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .img-caption strong { color: var(--gold); }
+
+    /* Price list */
+    section { padding: 70px 0; }
+    .head-center { text-align: center; max-width: 640px; margin: 0 auto 42px; }
+    .head-center h2 { font-size: clamp(32px, 3.6vw, 44px); margin-bottom: 10px; }
+    .head-center p { color: var(--muted); font-size: 15px; }
+
+    .tiers {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .tier-pill {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tier-pill strong { color: var(--ink); }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 18px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.25s;
+    }
+    .price-card:hover { border-color: var(--gold); }
+    .price-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .price-top h3 { font-size: 24px; font-weight: 600; }
+    .amount { font-weight: 700; font-size: 18px; color: var(--gold); white-space: nowrap; }
+    .price-card p { font-size: 14px; color: var(--muted); }
+
+    .other-directions {
+      margin-top: 28px;
+      background: #121212;
+      color: #fff;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .other-directions span { color: var(--gold); font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .other-directions p { color: #d5d0c7; font-size: 14px; margin-top: 4px; }
+
+    /* Service Care */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 20px;
+    }
+    .care-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 26px;
+    }
+    .care-card h3 { font-size: 24px; margin-bottom: 8px; color: var(--ink); }
+    .care-card p { font-size: 14px; color: var(--muted); }
+
+    /* Contacts */
+    .contact-panel {
+      background: #121212;
+      color: #fff;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .contact-panel h2 { font-size: 40px; margin-bottom: 12px; }
+    .contact-panel p { color: #c7c2b9; margin-bottom: 20px; }
+    .c-row { margin-bottom: 12px; font-size: 15px; }
+    .c-row span { color: var(--gold); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .form-card { background: #faf8f4; color: var(--ink); padding: 30px; }
+    .form-card h3 { font-size: 28px; margin-bottom: 14px; }
+    .input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); background: #fff; margin-bottom: 12px; font-family: inherit; }
+
+    footer { text-align: center; padding: 28px; font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .contact-panel { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-facts { grid-template-columns: 1fr; }
+      .hero-img-frame img { height: 320px; }
+      .contact-panel { padding: 28px 20px; }
+    }
+  
+    /* Mobile Polish */
+    @media (max-width: 640px) {
+      .demo-bar { flex-wrap: wrap; text-align: center; font-size: 12px; padding: 8px 12px; gap: 6px; }
+      .nav { height: auto; min-height: 64px; padding: 10px 0; gap: 10px; flex-wrap: wrap; }
+      .nav .btn { padding: 9px 13px !important; font-size: 12px !important; white-space: nowrap; }
+      .hero { padding: 28px 0 42px; }
+      section { padding: 42px 0; }
+      .hero-neon-tag, .floating-sticker, .img-caption, .hero-card-foot,
+      .hero-bar, .orange-ribbon, .sign-plate, .box-tag, .img-foot, .cap {
+        flex-wrap: wrap; gap: 6px 12px; font-size: 12px; padding: 10px 12px;
+      }
+      .contact-card, .contact-wrap, .contact-panel, .contact-grid,
+      .contact-strip, .cta-panel, .cta, .visit-card, .vibe-band, .calc-box {
+        padding: 22px 16px !important; gap: 20px;
+      }
+      .form-card, .order-box, .book-box, .map-box { padding: 18px 14px !important; }
+      input, select, textarea { font-size: 16px !important; max-width: 100%; }
+      footer { padding-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar">
+    <span><strong>Демо-концепт сайта</strong> для «Gromova Beauty Studio» • В эстетике студии с Яндекс Карт</span>
+    <button onclick="document.getElementById('demoBar').style.display='none'">×</button>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">GROMOVA<span>Beauty Studio</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Услуги и прайс</a></li>
+        <li><a href="#care">Сервис</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Запись</a></li>
+      </ul>
+      <a href="#contacts" class="btn btn-dark">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="award">★ 5.0 (359 оценок) • Хорошее место 2026</div>
+          <h1>Эстетика, безупречный маникюр и <em>забота в деталях</em></h1>
+          <p>Студия красоты в мкр. Клубничное Поле, 4. Стойкое покрытие на 4+ недели, деликатная работа с бровями и ресницами, вкусный капучино, плед и уютная атмосфера.</p>
+          <div class="hero-btns">
+            <a href="#services" class="btn btn-dark">Смотреть прайс-лист</a>
+            <a href="tel:+79935930101" class="btn btn-outline">+7 (993) 593-01-01</a>
+          </div>
+          <div class="hero-facts">
+            <div class="fact"><strong>Пн–Вс 09:00–21:00</strong><span>Без выходных</span></div>
+            <div class="fact"><strong>4 категории мастеров</strong><span>Старший • Топ • Ведущий • Эксперт</span></div>
+            <div class="fact"><strong>Сертификаты и СБП</strong><span>Все способы оплаты</span></div>
+          </div>
+        </div>
+
+        <div class="hero-img-frame">
+          <img src="hero.jpg" alt="Интерьер Gromova Beauty Studio в черно-белом минимализме с золотыми акцентами">
+          <div class="img-caption">
+            <div><strong>Gromova Beauty Studio</strong><br>Одинцово, Клубничное Поле, 4</div>
+            <span>Капучино &amp; уход</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="head-center">
+          <h2>Услуги и комплексы</h2>
+          <p>Прозрачный прайс-лист. Выберите удобный комплекс и категорию мастера.</p>
+        </div>
+
+        <div class="tiers">
+          <span class="tier-pill">Мастера: <strong>Старший</strong></span>
+          <span class="tier-pill"><strong>Топ-мастер</strong></span>
+          <span class="tier-pill"><strong>Ведущий</strong></span>
+          <span class="tier-pill"><strong>Эксперт</strong></span>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card">
+            <div class="price-top"><h3>Маникюр с покрытием</h3><span class="amount">от 2 500 ₽</span></div>
+            <p>Классический женский маникюр с аккуратным стойким покрытием.</p>
+          </div>
+          <div class="price-card">
+            <div class="price-top"><h3>Маникюр Комплекс №1</h3><span class="amount">3 000 ₽</span></div>
+            <p>Снятие старого покрытия, комбинированный маникюр, выравнивание и гель-лак.</p>
+          </div>
+          <div class="price-card">
+            <div class="price-top"><h3>Маникюр Комплекс №4</h3><span class="amount">3 500 ₽</span></div>
+            <p>Снятие, комбинированный маникюр и коррекция гелем для безупречной архитектуры.</p>
+          </div>
+          <div class="price-card">
+            <div class="price-top"><h3>Маникюр Комплекс №2</h3><span class="amount">4 000 ₽</span></div>
+            <p>Укрепление полигелем и элегантный ручной френч.</p>
+          </div>
+          <div class="price-card">
+            <div class="price-top"><h3>Педикюр Комплекс №1</h3><span class="amount">3 800 ₽</span></div>
+            <p>Бережный SMART-педикюр со стойким покрытием гель-лак.</p>
+          </div>
+          <div class="price-card">
+            <div class="price-top"><h3>Baby маникюр / Снятие</h3><span class="amount">900 ₽ / 500 ₽</span></div>
+            <p>Бережный детский маникюр (900 ₽) и снятие покрытия сторонней студии (500 ₽).</p>
+          </div>
+        </div>
+
+        <div class="other-directions">
+          <div>
+            <span>Дополнительные направления студии</span>
+            <p>BROW-BAR (окрашивание хной и коррекция) • Визаж и стилисты • GOLDEN TRACE педикюр • EXPRESS-педикюр • Бондирование ногтей • SPA-комплекс • Удаление татуировок</p>
+          </div>
+          <a href="#contacts" class="btn" style="border-color:var(--gold); color:var(--gold);">Уточнить цену</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="care" style="background:#f3efe7; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="head-center">
+          <h2>Забота о вашем комфорте</h2>
+          <p>То, за что гости ставят студии 5.0 звёзд в 260+ отзывах.</p>
+        </div>
+        <div class="care-grid">
+          <div class="care-card"><h3>Стойкость 4+ недели</h3><p>Чёткий и аккуратный маникюр (гости отдельно отмечают мастера Маргариту) и бережная работа с бровями и ресницами (мастер Елизавета).</p></div>
+          <div class="care-card"><h3>Сервис с душой</h3><p>Приветливые администраторы предложат вкусный капучино, чай, конфеты, мягкий пледик и подушечку.</p></div>
+          <div class="care-card"><h3>Доступность и парковка</h3><p>Удобная парковка, Wi-Fi, подарочные сертификаты, полная доступность на коляске и формат pet-friendly.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="head-center">
+          <h2>Отзывы гостей</h2>
+          <p>Рейтинг 5.0 на Яндекс Картах на основе 359 оценок.</p>
+        </div>
+        <div class="care-grid">
+          <div class="care-card"><p>«Идеальный маникюр, держится больше 4 недель без сколов. Отдельное спасибо мастеру Маргарите!»</p></div>
+          <div class="care-card"><p>«Очень деликатная работа с бровями и ресницами у мастера Елизаветы. Волшебная расслабляющая атмосфера».</p></div>
+          <div class="care-card"><p>«Стерильно, уютно, вкусный кофе и конфеты, предложат плед — чувствуешь себя как в спа-отеле».</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container contact-panel">
+        <div>
+          <h2>Онлайн-запись и контакты</h2>
+          <p>Выберите удобное время с 09:00 до 21:00 ежедневно. Оплата картой, СБП, QR-кодом, онлайн или наличными.</p>
+          <div class="c-row"><span>Адрес</span>Одинцово, микрорайон Клубничное Поле, 4</div>
+          <div class="c-row"><span>Телефон</span><a href="tel:+79935930101" style="color:#fff;text-decoration:none;">+7 (993) 593-01-01</a></div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+            <a href="https://vk.ru/gromovabeautystudio" target="_blank" class="btn" style="border-color:var(--gold); color:var(--gold);">ВКонтакте</a>
+            <a href="https://t.me/+79935930101" target="_blank" class="btn" style="border-color:#fff; color:#fff;">Telegram</a>
+            <a href="https://yandex.ru/maps/org/gromova_beauty_studio/204848860094/" target="_blank" class="btn" style="border-color:#666; color:#ccc;">Яндекс Карты</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Записаться в студию</h3>
+          <form onsubmit="bookBeauty(event)">
+            <input class="input" id="bName" type="text" placeholder="Ваше имя" required>
+            <input class="input" id="bPhone" type="tel" placeholder="Телефон для связи" required>
+            <select class="input" id="bService">
+              <option>Маникюр Комплекс №1 (3 000 ₽)</option>
+              <option>Маникюр Комплекс №4 (3 500 ₽)</option>
+              <option>Маникюр Комплекс №2 с френчем (4 000 ₽)</option>
+              <option>Педикюр SMART Комплекс №1 (3 800 ₽)</option>
+              <option>BROW-BAR / Ресницы / Визаж</option>
+            </select>
+            <button type="submit" class="btn btn-dark" style="width:100%;">Отправить заявку в Telegram</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Gromova Beauty Studio • г. Одинцово, мкр. Клубничное Поле, 4</footer>
+
+  <script>
+    function bookBeauty(e) {
+      e.preventDefault();
+      const n = document.getElementById('bName').value;
+      const p = document.getElementById('bPhone').value;
+      const s = document.getElementById('bService').value;
+      window.open('https://t.me/+79935930101?text=' + encodeURIComponent(`Здравствуйте! Хочу записаться в Gromova Beauty Studio на: ${s}. Имя: ${n}, тел: ${p}`), '_blank');
+    }
+  </script>
+  <script src="demo-guard.js"></script>
+</body>
+</html>

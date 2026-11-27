@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ВЛГ Гараж — Честный автосервис и кузовной ремонт в Одинцово</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f4f8;
+      --dark: #1d222b;
+      --blue: #1d5fd6;
+      --yellow: #f5c400;
+      --white: #ffffff;
+      --muted: #5a6270;
+      --border: #dce2ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.55; }
+    h1, h2, h3, .brand-txt { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: #14171d; color: #dbe1ea; font-size: 13px; padding: 8px 16px;
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+    }
+    .demo-bar strong { color: var(--yellow); }
+    .demo-bar button { background: none; border: 1px solid #495160; color: #fff; padding: 2px 8px; cursor: pointer; }
+
+    header { position: sticky; top: 0; z-index: 40; background: #1d222b; color: #fff; border-bottom: 3px solid var(--yellow); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .sign { background: var(--yellow); color: #111; padding: 5px 10px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 16px; border-radius: 4px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #cfd6e2; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--yellow); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-yellow { background: var(--yellow); color: #111; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+
+    .hero { padding: 48px 0 64px; background: linear-gradient(180deg, #fff, var(--bg)); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; }
+    .award {
+      display: inline-flex; align-items: center; gap: 8px; background: #fff9db; border: 1px solid #f5d858;
+      color: #6b5300; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(34px, 4.3vw, 52px); line-height: 1.08; margin-bottom: 16px; }
+    h1 span { color: var(--blue); }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .meta {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      background: #fff; padding: 16px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .meta strong { display: block; font-size: 14px; }
+    .meta span { font-size: 12px; color: var(--muted); }
+
+    .hero-box { border-radius: 20px; overflow: hidden; border: 2px solid var(--dark); box-shadow: 0 22px 48px rgba(29,34,43,0.16); position: relative; }
+    .hero-box img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .box-tag {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(29,34,43,0.92); color: #fff; padding: 14px 18px; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--yellow); font-size: 13px;
+    }
+
+    section { padding: 60px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: #fff;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .price-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+    .price-grid.active { display: grid; }
+    .p-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .p-top h3 { font-size: 19px; }
+    .p-val { font-family: 'Oswald', sans-serif; font-size: 21px; color: var(--blue); font-weight: 700; white-space: nowrap; }
+    .p-card p { font-size: 13px; color: var(--muted); }
+
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+    .t-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; border-top: 4px solid var(--blue); }
+    .t-box h3 { font-size: 20px; margin-bottom: 6px; }
+    .t-box p { font-size: 14px; color: var(--muted); }
+
+    .cta {
+      background: var(--dark); color: #fff; border-radius: 22px; padding: 38px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+    }
+    .form-card { background: #fff; color: var(--dark); border-radius: 16px; padding: 24px; }
+    .field { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-family: inherit; }
+
+    footer { text-align: center; padding: 24px; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cta { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .meta { grid-template-columns: 1fr; }
+      .hero-box img { height: 290px; }
+    }
+  
+    /* Mobile Polish */
+    @media (max-width: 640px) {
+      .demo-bar { flex-wrap: wrap; text-align: center; font-size: 12px; padding: 8px 12px; gap: 6px; }
+      .nav { height: auto; min-height: 64px; padding: 10px 0; gap: 10px; flex-wrap: wrap; }
+      .nav .btn { padding: 9px 13px !important; font-size: 12px !important; white-space: nowrap; }
+      .hero { padding: 28px 0 42px; }
+      section { padding: 42px 0; }
+      .hero-neon-tag, .floating-sticker, .img-caption, .hero-card-foot,
+      .hero-bar, .orange-ribbon, .sign-plate, .box-tag, .img-foot, .cap {
+        flex-wrap: wrap; gap: 6px 12px; font-size: 12px; padding: 10px 12px;
+      }
+      .contact-card, .contact-wrap, .contact-panel, .contact-grid,
+      .contact-strip, .cta-panel, .cta, .visit-card, .vibe-band, .calc-box {
+        padding: 22px 16px !important; gap: 20px;
+      }
+      .form-card, .order-box, .book-box, .map-box { padding: 18px 14px !important; }
+      input, select, textarea { font-size: 16px !important; max-width: 100%; }
+      footer { padding-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar">
+    <span><strong>Демо-концепт сайта</strong> для автосервиса «ВЛГ Гараж» • В цветах бокса и вывески</span>
+    <button onclick="document.getElementById('demoBar').style.display='none'">×</button>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span class="sign">ВЛГ ГАРАЖ</span><span class="brand-txt" style="font-size:15px; color:#d2d8e2;">Автосервис • Одинцово</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Прайс-лист</a></li>
+        <li><a href="#advantages">Почему мы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <a href="tel:+79017216169" class="btn btn-yellow" style="padding:10px 18px;">+7 (901) 721-61-69</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="award">🏆 Хорошее место 2026 • 5.0 ★ (287 оценок, 181 отзыв)</span>
+          <h1>Честный автосервис и кузовной ремонт <span>без навязывания лишнего</span></h1>
+          <p>Просторные боксы с подъёмниками на Новоспортивной, 9А. Точная диагностика, самостоятельный подбор проверенных запчастей, покраска с попаданием в сложный цвет и сварочные работы.</p>
+          <div class="hero-btns">
+            <a href="#services" class="btn btn-blue">Услуги и цены</a>
+            <a href="https://wa.me/79017216169" target="_blank" class="btn btn-wa">Записаться в WhatsApp</a>
+          </div>
+          <div class="meta">
+            <div><strong>Пн–Вс: 09:00–19:00</strong><span>Без перерывов и выходных</span></div>
+            <div><strong>Свои запчасти</strong><span>Подберём и закажем сами</span></div>
+            <div><strong>Любая оплата</strong><span>Карта, перевод, наличные</span></div>
+          </div>
+        </div>
+
+        <div class="hero-box">
+          <img src="hero.jpg" alt="Бокс автосервиса ВЛГ Гараж с синими подъёмниками">
+          <div class="box-tag">
+            <span>Новоспортивная ул., 9А • Бокс 1</span>
+            <strong style="color:var(--yellow);">Парковка • Wi-Fi • Дизель и кузов</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Услуги и цены сервиса</h2>
+          <p>Прозрачный прайс по основным работам. Точную смету рассчитаем до начала ремонта.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-t="diag">Диагностика и ТО</button>
+          <button class="tab-btn" data-t="repair">Слесарный ремонт и кузов</button>
+          <button class="tab-btn" data-t="tire">Шиномонтаж и кондиционеры</button>
+        </div>
+
+        <div class="price-grid active" id="t-diag">
+          <div class="p-card"><div class="p-top"><h3>Компьютерная диагностика авто</h3><span class="p-val">1 500 ₽</span></div><p>Чтение ошибок и проверка электронных систем.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Диагностика тормозной системы</h3><span class="p-val">1 500 ₽</span></div><p>Проверка дисков, колодок, суппортов и магистралей.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Эндоскопия двигателя</h3><span class="p-val">3 500 ₽</span></div><p>Осмотр цилиндров и клапанов без разбора ДВС.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Замена свечей зажигания</h3><span class="p-val">600 ₽ / шт.</span></div><p>От 1 200 ₽ за услугу. Подберём оригинальные свечи.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Замена ламп</h3><span class="p-val">250 ₽</span></div><p>Быстрая замена ламп освещения.</p></div>
+        </div>
+
+        <div class="price-grid" id="t-repair">
+          <div class="p-card"><div class="p-top"><h3>Замена тормозного суппорта</h3><span class="p-val">2 000 ₽</span></div><p>С прокачкой и проверкой тормозов.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Переборка суппорта</h3><span class="p-val">3 000 ₽</span></div><p>Восстановление подвижности и замена ремкомплекта.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Замена гофры выхлопной системы</h3><span class="p-val">5 000 ₽</span></div><p>Сварочные работы и герметизация выхлопа.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Комплексная раскоксовка ДВС</h3><span class="p-val">7 000 ₽</span></div><p>Очистка поршневых колец и камеры сгорания.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Антикор кузова</h3><span class="p-val">20 000 ₽</span></div><p>Защита днища, арок и скрытых полостей от коррозии.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Кузовной ремонт, сварка, сход-развал</h3><span class="p-val">по осмотру</span></div><p>Покраска с точным подбором цвета, дизельный сервис.</p></div>
+        </div>
+
+        <div class="price-grid" id="t-tire">
+          <div class="p-card"><div class="p-top"><h3>Комплексный шиномонтаж (4 шт.)</h3><span class="p-val">1 800 ₽</span></div><p>Также базовые работы от 1 000 до 2 500 ₽, есть мотошиномонтаж.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Сезонное хранение шин</h3><span class="p-val">4 500 ₽</span></div><p>Бережное хранение комплекта до следующего сезона.</p></div>
+          <div class="p-card"><div class="p-top"><h3>Заправка кондиционера</h3><span class="p-val">3 500 ₽</span></div><p>Проверка системы и заправка хладагентом.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advantages" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Почему 181 клиент оставил отзыв на 5.0</h2>
+          <p>Репутация, подтверждённая наградой «Хорошее место 2026».</p>
+        </div>
+        <div class="trust-grid">
+          <div class="t-box"><h3>Ничего лишнего</h3><p>Клиенты хвалят за честность: делаем только то, что действительно нужно, без навязывания лишних работ.</p></div>
+          <div class="t-box"><h3>Покраска в цвет</h3><p>Сложные оттенки и кузовной ремонт — точное попадание в цвет и аккуратная сборка.</p></div>
+          <div class="t-box"><h3>Грамотные мастера</h3><p>Отдельно в отзывах отмечают автомеханика Петра за внимательность и понятные объяснения.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container cta">
+        <div>
+          <h2 style="font-size:34px; margin-bottom:10px;">Запись в «ВЛГ Гараж»</h2>
+          <p style="color:#cbd3df; margin-bottom:18px;">Новоспортивная ул., 9А, Одинцово. Ежедневно с 09:00 до 19:00. Парковка, Wi-Fi, доступный вход, можно с животными.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+79017216169" class="btn btn-yellow">+7 (901) 721-61-69</a>
+            <a href="https://yandex.ru/maps/org/vlg_garazh/137079956360/" target="_blank" class="btn btn-blue">Яндекс Карты</a>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3 style="font-size:22px; margin-bottom:10px;">Узнать стоимость ремонта</h3>
+          <form onsubmit="sendVlg(event)">
+            <input class="field" id="vCar" type="text" placeholder="Марка и модель авто" required>
+            <input class="field" id="vIssue" type="text" placeholder="Что беспокоит или какая услуга нужна?" required>
+            <input class="field" id="vPhone" type="tel" placeholder="Ваш телефон" required>
+            <button type="submit" class="btn btn-wa" style="width:100%;">Написать в WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>ВЛГ Гараж (ООО БиЭм Сервис) • г. Одинцово, Новоспортивная ул., 9А</footer>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.price-grid').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('t-' + btn.dataset.t).classList.add('active');
+      });
+    });
+    function sendVlg(e) {
+      e.preventDefault();
+      const c = document.getElementById('vCar').value;
+      const i = document.getElementById('vIssue').value;
+      const p = document.getElementById('vPhone').value;
+      window.open('https://wa.me/79017216169?text=' + encodeURIComponent(`Здравствуйте! Авто: ${c}. Вопрос/услуга: ${i}. Телефон: ${p}`), '_blank');
+    }
+  </script>
+  <script src="demo-guard.js"></script>
+</body>
+</html>

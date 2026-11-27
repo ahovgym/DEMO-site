@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дуженкова Лаб — Косметология, лазер и бьюти-студия в Одинцово</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fcfbf9;
+      --card: #ffffff;
+      --sand: #f4efe8;
+      --ink: #22252c;
+      --muted: #686d78;
+      --accent: #a67c68;
+      --accent-dark: #865f4d;
+      --border: #e9e3db;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo { font-family: 'Tenor Sans', Georgia, serif; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    .demo-bar {
+      background: var(--ink);
+      color: #f3efe8;
+      font-size: 13px;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .demo-bar strong { color: #e2baa6; }
+    .demo-bar button { background: none; border: 1px solid #666; color: #fff; padding: 2px 8px; border-radius: 6px; cursor: pointer; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 251, 249, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+    .logo { text-decoration: none; color: var(--ink); font-size: 22px; letter-spacing: 0.04em; }
+    .logo small { display: block; font-family: 'Inter', sans-serif; font-size: 11px; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-light { background: var(--card); border-color: var(--border); color: var(--ink); }
+
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(34px, 4.2vw, 50px); line-height: 1.14; margin-bottom: 18px; font-weight: 400; }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .metrics strong { display: block; font-size: 16px; }
+    .metrics span { font-size: 12px; color: var(--muted); }
+
+    .hero-card {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 22px 50px rgba(34, 37, 44, 0.08);
+    }
+    .hero-card img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .hero-card-foot { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+
+    section { padding: 64px 0; }
+    .sec-head { margin-bottom: 30px; }
+    .sec-head h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 8px; font-weight: 400; }
+    .sec-head p { color: var(--muted); max-width: 600px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .grid-panel { display: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+    .grid-panel.active { display: grid; }
+    .srv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .srv-row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .srv-row h3 { font-size: 19px; font-weight: 400; }
+    .srv-price { font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
+    .srv-card p { font-size: 13px; color: var(--muted); }
+
+    .trust-band {
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; }
+    .trust-box { background: #fff; padding: 22px; border-radius: var(--radius); border: 1px solid var(--border); }
+    .trust-box h3 { font-size: 20px; margin-bottom: 6px; }
+    .trust-box p { font-size: 14px; color: var(--muted); }
+
+    .contact-grid {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 26px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .contact-grid p { color: #c4c7cf; margin-bottom: 18px; }
+    .c-item { margin-bottom: 12px; font-size: 15px; }
+    .c-item span { display: block; font-size: 12px; color: #e2baa6; }
+    .book-box { background: #fff; color: var(--ink); border-radius: 20px; padding: 26px; }
+    .book-box h3 { font-size: 24px; margin-bottom: 12px; }
+    .field { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-family: inherit; }
+
+    footer { text-align: center; padding: 28px; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .metrics { grid-template-columns: 1fr; }
+      .hero-card img { height: 300px; }
+      .contact-grid { padding: 26px 20px; }
+    }
+  
+    /* Mobile Polish */
+    @media (max-width: 640px) {
+      .demo-bar { flex-wrap: wrap; text-align: center; font-size: 12px; padding: 8px 12px; gap: 6px; }
+      .nav { height: auto; min-height: 64px; padding: 10px 0; gap: 10px; flex-wrap: wrap; }
+      .nav .btn { padding: 9px 13px !important; font-size: 12px !important; white-space: nowrap; }
+      .hero { padding: 28px 0 42px; }
+      section { padding: 42px 0; }
+      .hero-neon-tag, .floating-sticker, .img-caption, .hero-card-foot,
+      .hero-bar, .orange-ribbon, .sign-plate, .box-tag, .img-foot, .cap {
+        flex-wrap: wrap; gap: 6px 12px; font-size: 12px; padding: 10px 12px;
+      }
+      .contact-card, .contact-wrap, .contact-panel, .contact-grid,
+      .contact-strip, .cta-panel, .cta, .visit-card, .vibe-band, .calc-box {
+        padding: 22px 16px !important; gap: 20px;
+      }
+      .form-card, .order-box, .book-box, .map-box { padding: 18px 14px !important; }
+      input, select, textarea { font-size: 16px !important; max-width: 100%; }
+      footer { padding-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar">
+    <span><strong>Демо-концепт сайта</strong> для клиники-студии «Дуженкова Лаб» • На основе карточки Яндекс Карт</span>
+    <button onclick="document.getElementById('demoBar').style.display='none'">×</button>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">ДУЖЕНКОВА ЛАБ<small>Косметология &amp; Эстетика</small></a>
+      <ul class="nav-links">
+        <li><a href="#services">Прайс-лист</a></li>
+        <li><a href="#directions">Косметология</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <a href="#contacts" class="btn btn-accent">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">★ 5.0 на Яндекс Картах • 64 оценки и 62 отзыва</span>
+          <h1>Аппаратная косметология, лазер и естественная эстетика в Одинцово</h1>
+          <p>Светлая стерильная студия на ул. Маршала Бирюзова, 17 (3 этаж). Александритовый и диодный лазеры, перманентный макияж с подбором оттенка под ваш цветотип и коррекция фигуры.</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-accent">Смотреть услуги и цены</a>
+            <a href="tel:+79167166644" class="btn btn-light">+7 (916) 716-66-44</a>
+          </div>
+          <div class="metrics">
+            <div><strong>Пн–Вс: 09:00–21:00</strong><span>Удобная запись ежедневно</span></div>
+            <div><strong>Лифт и парковка</strong><span>Комфортный подъезд и доступность</span></div>
+            <div><strong>Выезд на дом</strong><span>И подарочные сертификаты</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="hero.jpg" alt="Светлая косметологическая студия Дуженкова Лаб в Одинцово">
+          <div class="hero-card-foot">
+            <span>ул. Маршала Бирюзова, 17, этаж 3</span>
+            <strong>Стерильность и забота о коже</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Услуги и стоимость</h2>
+          <p>Прозрачные цены на лазерную эпиляцию, перманент, уход за бровями и аппаратную коррекцию фигуры.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="alex">Александритовый лазер</button>
+          <button class="tab-btn" data-tab="diode">Диодный лазер</button>
+          <button class="tab-btn" data-tab="pmu">Перманент, брови и ногти</button>
+          <button class="tab-btn" data-tab="body">Коррекция фигуры</button>
+        </div>
+
+        <div class="grid-panel active" id="tab-alex">
+          <div class="srv-card"><div class="srv-row"><h3>Верхняя губа / Подмышки / Копчик / Ареолы</h3><span class="srv-price">3 000 ₽</span></div><p>Быстрая и безболезненная процедура на современном оборудовании.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Лицо / Бикини / Руки до локтя</h3><span class="srv-price">4 000 ₽</span></div><p>Деликатное воздействие с высокой эффективностью.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Руки полностью / Голень</h3><span class="srv-price">4 500 ₽</span></div><p>Выраженный результат уже после первых визитов.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Ноги полностью</h3><span class="srv-price">5 500 ₽</span></div><p>Гладкая кожа без раздражения и вросших волос.</p></div>
+        </div>
+
+        <div class="grid-panel" id="tab-diode">
+          <div class="srv-card"><div class="srv-row"><h3>Лазерная эпиляция (базовая зона)</h3><span class="srv-price">от 1 000 ₽</span></div><p>Комфортный курс под тип вашей кожи и волос.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Верхняя губа / Подмышки / Ареолы</h3><span class="srv-price">2 000 ₽</span></div><p>Современный диодный аппарат с охлаждением.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Лицо / Бикини / Руки до локтя</h3><span class="srv-price">3 000 ₽</span></div><p>Безболезненно и безопасно для чувствительных зон.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Руки полностью / Голень</h3><span class="srv-price">3 500 ₽</span></div><p>Индивидуальный подбор параметров.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Ноги полностью</h3><span class="srv-price">4 500 ₽</span></div><p>Комплексная обработка с консультацией по уходу.</p></div>
+        </div>
+
+        <div class="grid-panel" id="tab-pmu">
+          <div class="srv-card"><div class="srv-row"><h3>Волосковая техника (брови)</h3><span class="srv-price">15 000 ₽</span></div><p>Максимально естественный перманент, подбор формы и оттенка под цветотип.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Татуаж губ</h3><span class="srv-price">15 000 ₽</span></div><p>Деликатный акварельный или помадный эффект без перегруза.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Ламинирование бровей</h3><span class="srv-price">4 500 ₽</span></div><p>Включает коррекцию формы и стойкое окрашивание.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Ламинирование ресниц</h3><span class="srv-price">4 500 ₽</span></div><p>Выразительный изгиб и уход за натуральными ресницами.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Пилочный маникюр с покрытием</h3><span class="srv-price">3 500 ₽</span></div><p>Атравматичный бережный маникюр и эстетичное покрытие.</p></div>
+        </div>
+
+        <div class="grid-panel" id="tab-body">
+          <div class="srv-card"><div class="srv-row"><h3>Экспресс-похудение VivaSculpt</h3><span class="srv-price">6 500 ₽</span></div><p>Аппаратная стимуляция для тонуса и коррекции контуров тела.</p></div>
+          <div class="srv-card"><div class="srv-row"><h3>Комплексный аппаратный массаж (1 ч 45 мин)</h3><span class="srv-price">13 000 ₽</span></div><p>Эндосфера + кавитация + велашейп в одной сессии.</p></div>
+          <div class="srv-card" id="directions"><div class="srv-row"><h3>Аппаратная и уходовая косметология</h3><span class="srv-price">по консультации</span></div><p>RF-лифтинг, LPG, криолиполиз, пилинги, карбоновый пилинг, лечение акне/розацеа, удаление татуировок и перманента.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-band" id="reviews">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Почему клиенты ставят нам 5.0</h2>
+          <p>62 подробных отзыва на Яндекс Картах.</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-box">
+            <h3>Естественный результат</h3>
+            <p>Гости отмечают стойкость ламинирования, наращивания ресниц и перманента с точным подбором под цветотип (отдельно хвалят мастера Татьяну).</p>
+          </div>
+          <div class="trust-box">
+            <h3>Безболезненные процедуры</h3>
+            <p>Выраженный эффект от лазерной эпиляции, RF-процедур и эндосферотерапии на современном сертифицированном оборудовании.</p>
+          </div>
+          <div class="trust-box">
+            <h3>Стерильность и сервис</h3>
+            <p>Чистота в каждом кабинете, внимательные подробные консультации по домашнему уходу, Wi-Fi, парковка, лифт и даже формат pet-friendly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container contact-grid">
+        <div>
+          <h2 style="font-size:36px; margin-bottom:10px; font-weight:400;">Консультация и запись</h2>
+          <p>Подскажем подходящую процедуру и подберём удобное время с 09:00 до 21:00 без выходных.</p>
+          <div class="c-item"><span>Адрес студии</span>ул. Маршала Бирюзова, 17, этаж 3 (есть лифт и пандус)</div>
+          <div class="c-item"><span>Телефон для записи</span><a href="tel:+79167166644" style="color:#fff;text-decoration:none;font-weight:700;">+7 (916) 716-66-44</a></div>
+          <a href="https://yandex.ru/maps/org/duzhenkova_lab/142833950248/" target="_blank" class="btn btn-light" style="margin-top:14px;">Открыть в Яндекс Картах</a>
+        </div>
+
+        <div class="book-box">
+          <h3>Обратный звонок</h3>
+          <form onsubmit="submitLab(event)">
+            <input class="field" id="labName" type="text" placeholder="Ваше имя" required>
+            <input class="field" id="labPhone" type="tel" placeholder="Телефон" required>
+            <input class="field" id="labTopic" type="text" placeholder="Интересующая процедура (лазер, брови, уход...)">
+            <button type="submit" class="btn btn-accent" style="width:100%;">Запросить консультацию</button>
+          </form>
+          <p id="labSuccess" style="display:none; margin-top:12px; color:#2b6e44; font-size:13px;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Дуженкова Лаб • г. Одинцово, ул. Маршала Бирюзова, 17, этаж 3</footer>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.grid-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function submitLab(e) {
+      e.preventDefault();
+      const n = document.getElementById('labName').value;
+      const p = document.getElementById('labPhone').value;
+      const msg = document.getElementById('labSuccess');
+      msg.textContent = `Спасибо, ${n}! Для быстрой записи вы также можете позвонить напрямую: +7 (916) 716-66-44 (ваш номер ${p} подготовлен для CRM-заявки).`;
+      msg.style.display = 'block';
+    }
+  </script>
+  <script src="demo-guard.js"></script>
+</body>
+</html>

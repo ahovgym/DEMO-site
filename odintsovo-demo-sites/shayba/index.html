@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шайба — Круглосуточный шиномонтаж 24/7 в Одинцово</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141111;
+      --surface: #1e1919;
+      --card: #272020;
+      --red: #e11d48;
+      --yellow: #facc15;
+      --text: #f8fafc;
+      --muted: #b8afb0;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    h1, h2, h3, .logo-txt { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: #0d0b0b; color: #ddd; font-size: 13px; padding: 8px 16px;
+      display: flex; justify-content: center; align-items: center; gap: 12px; border-bottom: 1px solid var(--border);
+    }
+    .demo-bar strong { color: var(--yellow); }
+    .demo-bar button { background: none; border: 1px solid #444; color: #fff; padding: 2px 8px; cursor: pointer; }
+
+    header { position: sticky; top: 0; z-index: 40; background: rgba(20,17,17,0.92); backdrop-filter: blur(10px); border-bottom: 2px solid var(--red); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .logo-badge { background: var(--red); color: #fff; padding: 5px 12px; border-radius: 6px; font-family: 'Oswald', sans-serif; font-size: 20px; box-shadow: 0 0 18px rgba(225,29,72,0.5); white-space: nowrap; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--yellow); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-red { background: var(--red); color: #fff; box-shadow: 0 10px 26px rgba(225,29,72,0.4); }
+    .btn-yellow { background: var(--yellow); color: #141111; }
+    .btn-ghost { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid var(--border); }
+
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; }
+    .pill-24 {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(225,29,72,0.16);
+      border: 1px solid var(--red); color: #ff7a96; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(27px, 4.4vw, 54px); line-height: 1.08; margin-bottom: 16px; overflow-wrap: break-word; }
+    h1 span { color: var(--yellow); }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid var(--border); padding-top: 18px; }
+    .meta strong { display: block; font-size: 15px; color: var(--yellow); }
+    .meta span { font-size: 12px; color: var(--muted); }
+
+    .hero-img { border-radius: 20px; overflow: hidden; border: 2px solid var(--red); position: relative; box-shadow: 0 22px 50px rgba(0,0,0,0.55); }
+    .hero-img img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .img-foot {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(20,17,17,0.9); border: 1px solid var(--red); padding: 14px 18px; border-radius: 12px;
+      display: flex; justify-content: space-between; font-size: 13px;
+    }
+
+    section { padding: 60px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+
+    /* Radius Selector */
+    .calc-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 28px; }
+    .r-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+    .r-btn {
+      padding: 10px 16px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+      color: #fff; font-family: 'Oswald', sans-serif; font-size: 16px; cursor: pointer;
+    }
+    .r-btn.active { background: var(--yellow); color: #141111; border-color: var(--yellow); }
+    .r-result { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .r-price { font-family: 'Oswald', sans-serif; font-size: 36px; color: var(--yellow); }
+
+    .srv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px; }
+    .s-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .s-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .s-top h3 { font-size: 19px; }
+    .s-val { font-family: 'Oswald', sans-serif; font-size: 21px; color: var(--yellow); white-space: nowrap; }
+    .s-card p { font-size: 13px; color: var(--muted); }
+
+    .cta {
+      background: linear-gradient(135deg, var(--surface), #2b161b); border: 1px solid var(--red);
+      border-radius: 22px; padding: 38px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+    }
+    footer { text-align: center; padding: 24px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cta { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .meta { grid-template-columns: 1fr; }
+      .hero-img img { height: 290px; }
+    }
+  
+    /* Mobile Polish */
+    @media (max-width: 640px) {
+      .demo-bar { flex-wrap: wrap; text-align: center; font-size: 12px; padding: 8px 12px; gap: 6px; }
+      .nav { height: auto; min-height: 64px; padding: 10px 0; gap: 10px; flex-wrap: wrap; }
+      .nav .btn { padding: 9px 13px !important; font-size: 12px !important; white-space: nowrap; }
+      .logo-badge { font-size: 16px; padding: 4px 10px; }
+      h1 { font-size: 27px !important; }
+      .hero { padding: 28px 0 42px; }
+      section { padding: 42px 0; }
+      .hero-neon-tag, .floating-sticker, .img-caption, .hero-card-foot,
+      .hero-bar, .orange-ribbon, .sign-plate, .box-tag, .img-foot, .cap {
+        flex-wrap: wrap; gap: 6px 12px; font-size: 12px; padding: 10px 12px;
+      }
+      .contact-card, .contact-wrap, .contact-panel, .contact-grid,
+      .contact-strip, .cta-panel, .cta, .visit-card, .vibe-band, .calc-box {
+        padding: 22px 16px !important; gap: 20px;
+      }
+      .form-card, .order-box, .book-box, .map-box { padding: 18px 14px !important; }
+      input, select, textarea { font-size: 16px !important; max-width: 100%; }
+      footer { padding-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar">
+    <span><strong>Демо-концепт сайта</strong> для круглосуточного шиномонтажа «Шайба» • Можайское ш., 9А</span>
+    <button onclick="document.getElementById('demoBar').style.display='none'">×</button>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-badge">ШАЙБА 24/7</span><span class="logo-txt" style="font-size:14px; color:var(--muted);">Шиномонтаж • Одинцово</span></a>
+      <ul class="nav-links">
+        <li><a href="#calc">Калькулятор R13–R22</a></li>
+        <li><a href="#services">Ремонт и кондиционеры</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <a href="tel:+79623617575" class="btn btn-red" style="padding:10px 18px;">Экстренный звонок 24/7</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-24">🕒 Работаем круглосуточно 24/7 • ★ 4.9 (228 оценок)</span>
+          <h1>Круглосуточный шиномонтаж <span>на Можайском шоссе</span></h1>
+          <p>Узнаваемый круглый павильон на Можайском ш., 9А. Быстрая переобувка R13–R22, 3D-балансировка, правка литых дисков, гарантия до 6 месяцев на ремонт боковых порезов, хранение шин и заправка кондиционеров.</p>
+          <div class="hero-btns">
+            <a href="tel:+79623617575" class="btn btn-red">+7 (962) 361-75-75</a>
+            <a href="https://t.me/79623617575" target="_blank" class="btn btn-yellow">Написать в Telegram</a>
+          </div>
+          <div class="meta">
+            <div><strong>24/7 без выходных</strong><span>Помощь днём и ночью</span></div>
+            <div><strong>Гарантия до 6 мес.</strong><span>На ремонт боковых порезов</span></div>
+            <div><strong>Скидки льготникам</strong><span>Карта, онлайн, СБП, постоплата</span></div>
+          </div>
+        </div>
+
+        <div class="hero-img">
+          <img src="hero.jpg" alt="Круглый павильон шиномонтажа Шайба на Можайском шоссе в Одинцово">
+          <div class="img-foot">
+            <span>Можайское ш., 9А • Одинцово</span>
+            <strong style="color:var(--yellow);">Хранение шин • Выкуп и утилизация</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Полная переобувка с балансировкой</h2>
+          <p>Выберите диаметр колёс, чтобы сразу увидеть стоимость.</p>
+        </div>
+
+        <div class="calc-box">
+          <strong>Ваш радиус колёс:</strong>
+          <div class="r-buttons" id="radiusBtns"></div>
+          <div class="r-result">
+            <div>
+              <span style="color:var(--muted); font-size:13px;">Полная переобувка + балансировка (<span id="selRadius">R-16</span>):</span>
+              <div class="r-price" id="selPrice">1 600 ₽</div>
+            </div>
+            <a href="tel:+79623617575" class="btn btn-red">Записаться по телефону</a>
+          </div>
+        </div>
+
+        <div class="srv-grid" id="services">
+          <div class="s-card"><div class="s-top"><h3>3D / финишная балансировка</h3><span class="s-val">800 ₽</span></div><p>Устранение биения руля на высокой скорости.</p></div>
+          <div class="s-card"><div class="s-top"><h3>Правка литых дисков на стенде</h3><span class="s-val">800 ₽</span></div><p>Восстановление геометрии после ям.</p></div>
+          <div class="s-card"><div class="s-top"><h3>Ремонт боковых порезов</h3><span class="s-val">1 000 ₽</span></div><p>Надёжное восстановление с гарантией до 6 месяцев.</p></div>
+          <div class="s-card"><div class="s-top"><h3>Вулканизация</h3><span class="s-val">800 ₽</span></div><p>Горячая вулканизация проколов и повреждений.</p></div>
+          <div class="s-card"><div class="s-top"><h3>Сезонное хранение шин</h3><span class="s-val">1 500 ₽</span></div><p>Сухое тёплое помещение с правильным хранением.</p></div>
+          <div class="s-card"><div class="s-top"><h3>Заправка кондиционера</h3><span class="s-val">1 500 ₽</span></div><p>Диагностика — 600 ₽ • Опрессовка/антибактериальная обработка — 1 000 ₽ • Замена компрессора — 3 000 ₽.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container cta">
+        <div>
+          <h2 style="font-size:34px; margin-bottom:10px;">Экстренная помощь и запись 24/7</h2>
+          <p style="color:var(--muted); margin-bottom:18px;">Клиенты в 132 отзывах отмечают быструю помощь ночью на дороге, честный подход («всё чётко по делу») и качественную замену масла/заправку кондиционеров. Также есть выкуп и утилизация шин, Wi-Fi.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+79623617575" class="btn btn-red">+7 (962) 361-75-75</a>
+            <a href="https://t.me/79623617575" target="_blank" class="btn btn-ghost">Telegram</a>
+            <a href="https://yandex.ru/maps/org/shayba/56289930102/" target="_blank" class="btn btn-yellow">Маршрут на Яндекс Картах</a>
+          </div>
+        </div>
+        <div style="background:var(--bg); padding:24px; border-radius:14px; border:1px solid var(--border);">
+          <h3 style="font-size:22px; color:var(--yellow); margin-bottom:8px;">Адрес павильона</h3>
+          <p style="font-size:14px; color:var(--muted);">г. Одинцово, Можайское шоссе, 9А. Круглый павильон с красной светящейся вывеской «ШИНОМОНТАЖ».</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Шайба • г. Одинцово, Можайское ш., 9А • Круглосуточно 24/7</footer>
+
+  <script>
+    const prices = {
+      'R-13': '1 200 ₽', 'R-14': '1 400 ₽', 'R-15': '1 500 ₽', 'R-16': '1 600 ₽',
+      'R-17': '1 800 ₽', 'R-18': '2 000 ₽', 'R-19': '2 400 ₽', 'R-20': '2 600 ₽',
+      'R-21': '3 000 ₽', 'R-22': '4 000 ₽'
+    };
+    const wrap = document.getElementById('radiusBtns');
+    Object.entries(prices).forEach(([r, p]) => {
+      const b = document.createElement('button');
+      b.className = 'r-btn' + (r === 'R-16' ? ' active' : '');
+      b.textContent = r;
+      b.onclick = () => {
+        document.querySelectorAll('.r-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('selRadius').textContent = r;
+        document.getElementById('selPrice').textContent = p;
+      };
+      wrap.appendChild(b);
+    });
+  </script>
+  <script src="demo-guard.js"></script>
+</body>
+</html>

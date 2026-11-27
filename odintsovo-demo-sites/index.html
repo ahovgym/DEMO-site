@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Демо-сайты для бизнеса Одинцово — Каталог для презентации</title>
+  <title>Портфолио сайтов для бизнеса — Одинцово</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -138,17 +138,6 @@
     }
     .btn-primary { background: var(--accent); color: #08121f; }
     .btn-secondary { background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border); }
-    .btn-copy { background: rgba(52,211,153,0.14); color: var(--green); border: 1px solid rgba(52,211,153,0.3); flex: 0 0 auto; }
-
-    .note {
-      margin-top: 28px;
-      padding: 18px 22px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-    }
   
     /* Root Mobile Polish */
     @media (max-width: 640px) {
@@ -163,13 +152,13 @@
   <div class="container">
     <div class="hero">
       <div>
-        <h1>Демо-сайты для компаний Одинцово</h1>
-        <p>13 готовых персональных сайтов для организаций с Яндекс Карт, у которых нет своего сайта. Каждая страница собрана в стиле интерьера и вывесок компании, с реальным прайсом, графиком работы, отзывами и контактами.</p>
+        <h1>Портфолио сайтов для бизнеса в Одинцово</h1>
+        <p>Примеры современных адаптивных сайтов под разные ниши: кофейни, салоны красоты, барбершопы, автосервисы, шиномонтажи и стройматериалы. Каждый концепт оформлен в фирменном стиле заведения с удобным прайсом, отзывами и кнопками записи.</p>
       </div>
       <div class="stats">
-        <div class="stat"><strong>13</strong><span>Готовых демо-сайтов</span></div>
-        <div class="stat"><strong>0 ₽</strong><span>Можно показать бесплатно</span></div>
-        <div class="stat"><strong>2</strong><span>На clients.site пока пропущены</span></div>
+        <div class="stat"><strong>13</strong><span>Концептов по нишам</span></div>
+        <div class="stat"><strong>100%</strong><span>Адаптив под телефон</span></div>
+        <div class="stat"><strong>Под ключ</strong><span>Доработка под ваши задачи</span></div>
       </div>
     </div>
 
@@ -185,12 +174,6 @@
     </div>
 
     <div class="grid" id="cardsGrid"></div>
-
-    <div class="note">
-      <strong>Пропущенные по условию (имеют автосайт <code>clients.site</code> от Яндекс Бизнеса):</strong>
-      <br>• <b>Ваг Буст</b> (автосервис, <code>vag-boost.clients.site</code>) — можно разобрать следующим этапом.
-      <br>• <b>Шиномонтаж на Новоспортивной</b> (<code>prohladnoe-leto-services.clients.site</code>) — можно предложить замену шаблонного домена.
-    </div>
   </div>
 
   <script>
@@ -299,27 +282,17 @@
                 <div class="meta">${s.address} • ${s.phone}</div>
               </div>
               <div class="pitch">
-                <strong>Что внутри демо-сайта:</strong>
+                <strong>Особенности дизайна:</strong>
                 ${s.pitch}
               </div>
             </div>
           </div>
           <div class="actions">
             <a class="btn btn-primary" href="./${s.slug}/index.html" target="_blank">Открыть сайт</a>
-            <a class="btn btn-secondary" href="${s.maps}" target="_blank">Карта</a>
-            <button class="btn btn-copy" onclick="copyPitch('${s.name}', this)">Текст КП</button>
+            <a class="btn btn-secondary" href="${s.maps}" target="_blank">На карте</a>
           </div>
         </article>
       `).join('');
-    }
-
-    function copyPitch(name, btn) {
-      const text = `Здравствуйте! Нашёл «${name}» на Яндекс Картах — заметил, что у вас пока нет собственного сайта, и собрал на основе вашей карточки и фотографий бесплатный демо-концепт сайта. Могу скинуть посмотреть: если понравится, доработаем под ваши задачи, цены и контакты!`;
-      navigator.clipboard.writeText(text).then(() => {
-        const old = btn.textContent;
-        btn.textContent = 'Скопировано!';
-        setTimeout(() => btn.textContent = old, 1600);
-      });
     }
 
     document.querySelectorAll('.f-btn').forEach(b => {
